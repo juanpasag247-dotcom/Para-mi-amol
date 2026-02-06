@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Blanquita Hermosa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --pink:#ff4d6d;
+    --gold:#ffb703;
+    --glass:rgba(255,255,255,.12);
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at top,#3a0024,#000);
+    font-family:'Quicksand',sans-serif;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* estrellas */
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+.star{
+    position:absolute;
+    width:2px;height:2px;
+    background:white;
+    opacity:.6;
+}
+
+/* tarjetas */
+.card{
+    z-index:2;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:30px;
+    padding:40px 30px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 0 40px rgba(255,77,109,.35);
+    transition:opacity .6s ease, transform .6s ease;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.95);
+}
+
+.nickname{
+    letter-spacing:3px;
+    color:var(--gold);
+    font-size:.8rem;
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    color:var(--pink);
+    font-size:2.6rem;
+    margin:10px 0;
+}
+
+p{line-height:1.7;color:#ffe5ec}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    padding:12px 28px;
+    border-radius:50px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+#yes{
+    background:var(--pink);
+    color:white;
+    box-shadow:0 5px 15px rgba(255,77,109,.5);
+}
+
+#no{
+    background:rgba(255,255,255,.15);
+    color:white;
+}
+
+/* ramo */
+.bouquet{
+    font-size:90px;
+    animation:pulse 1.3s infinite;
+    cursor:pointer;
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+
+/* corazones */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 4s linear forwards;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);opacity:0}
+}
+
+.typing{
+    font-size:1.25rem;
+    line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_6f75cc57c3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CARD 1 -->
+<div class="card" id="card1">
+    <span class="nickname">Para Johanna</span>
+    <h1>Hola mi blanquita hermosa ❤️</h1>
+    <p>
+        Desde que llegaste a mi vida todo tiene más calma.
+        Tu sonrisa abraza y tu mirada tranquiliza.
+    </p>
+    <p><strong>¿Quieres ser mi San Valentín?</strong></p>
+
+    <div class="buttons">
+        <button id="yes">Sí, obvio 💖</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card hidden" id="card2" style="display:none">
+    <span class="nickname">Así eres tú</span>
+    <h1>Te amo ❤️</h1>
+    <div class="bouquet">💐</div>
+    <p style="color:var(--gold)">Toca las flores, mi dormilona hermosa</p>
+</div>
+
+<!-- CARD FINAL -->
+<div class="card hidden" id="card3" style="display:none">
+    <span class="nickname">Para mi blanquita hermosa</span>
+    <div class="typing" id="text"></div>
+</div>
+
+<script>
+// estrellas
+const stars=document.getElementById("stars");
+for(let i=0;i<80;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.opacity=Math.random();
+    stars.appendChild(s);
+}
+
+// botón no
+document.getElementById("no").addEventListener("mouseover",()=>{
+    const btn=document.getElementById("no");
+    const x=Math.random()*(window.innerWidth-btn.offsetWidth);
+    const y=Math.random()*(window.innerHeight-btn.offsetHeight);
+    btn.style.position="fixed";
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+});
+
+// sí
+document.getElementById("yes").onclick=()=>{
+    const music=document.getElementById("music");
+    music.volume=0.35;
+    music.play().catch(()=>{});
+    swap("card1","card2");
+};
+
+// flores
+document.querySelector(".bouquet").onclick=()=>{
+    swap("card2","card3");
+    escribir();
+    lanzarCorazones();
+};
+
+function swap(a,b){
+    const ca=document.getElementById(a);
+    const cb=document.getElementById(b);
+
+    ca.classList.add("hidden");
+    setTimeout(()=>{
+        ca.style.display="none";
+        cb.style.display="block";
+        cb.classList.remove("hidden");
+    },400);
+}
+
+const mensaje="Antes de dormir, quiero que sepas algo simple: tus ojos me dan paz, tu sonrisa me calma y tu forma de ser —dulce y fuerte, incluso cuando te enojas un poquito 😌— es increíble. Prometo cuidarte y caminar contigo. Buenas noches, mi blanquita hermosa. Te amo 💖";
+
+function escribir(){
+    const t=document.getElementById("text");
+    t.innerHTML="";
+    let i=0;
+    function type(){
+        if(i<mensaje.length){
+            t.innerHTML+=mensaje.charAt(i);
+            i++;
+            setTimeout(type,35);
+        }
+    }
+    type();
+}
+
+function lanzarCorazones(){
+    let count=0;
+    const interval=setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=15+Math.random()*15+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+        count++;
+        if(count>25) clearInterval(interval);
+    },300);
+}
+</script>
+
+</body>
+</html>
